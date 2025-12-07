@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Dynamic</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #fe3f40;
+            --blue: #03a4ed;
+            --black: #2a2a2a;
+            --white: #fff;
+            --grad: linear-gradient(105deg, #fe3f40 0%, #ff512f 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo h4 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: var(--black);
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            color: var(--red);
+        }
+
+        .btn-contact {
+            background: var(--red);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        .check-btn, .ham-icon {
+            display: none;
+        }
+
+        .hero {
+            padding: 120px 0 60px;
+            background: url('https://img.freepik.com/free-vector/white-abstract-background_23-2148810113.jpg');
+            background-size: cover;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-txt h6 {
+            color: var(--red);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-txt h2 {
+            font-size: 50px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero-txt em {
+            color: var(--blue);
+            font-style: normal;
+        }
+
+        .hero-txt span {
+            color: var(--red);
+        }
+
+        .hero-txt p {
+            color: #777;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .search {
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search input {
+            width: 100%;
+            height: 50px;
+            border-radius: 25px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            padding: 0 130px 0 25px;
+            outline: none;
+        }
+
+        .search button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 50px;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hero-img {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .about {
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            display: flex;
+            gap: 15px;
+        }
+
+        .card i {
+            font-size: 40px;
+            color: var(--red);
+        }
+
+        .card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .skills {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .bar-item {
+            margin-bottom: 30px;
+        }
+
+        .bar-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .track {
+            width: 100%;
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+        }
+
+        .fill {
+            height: 100%;
+            background: var(--grad);
+            border-radius: 3px;
+            width: 80%; 
+        }
+
+        .portfolio {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .head-center h2 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .head-center em { color: var(--blue); font-style: normal; }
+        .head-center span { color: var(--red); }
+
+        .port-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .port-item {
+            background: var(--white);
+            padding: 30px 15px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .port-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .port-item img {
+            width: 60px;
+            margin-top: 15px;
+        }
+
+        .contact {
+            padding: 100px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .form-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-box input, .form-box textarea {
+            width: 100%;
+            padding: 15px;
+            background: #f7f7f7;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .form-box textarea {
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .sub-btn {
+            background: var(--red);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            background: var(--grad);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 900px) {
+            .ham-icon { display: block; font-size: 24px; cursor: pointer; }
+            .nav {
+                position: absolute;
+                top: 80px; left: 0; width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                display: none;
+            }
+            .check-btn:checked ~ .nav { display: flex; }
+            .hero-grid, .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+            .port-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-box">
+            <a href="#" class="logo"><h4>VATS<span>AGGARWAL</span></h4></a>
+            
+            <input type="checkbox" id="check" class="check-btn">
+            <label for="check" class="ham-icon"><i class="fas fa-bars"></i></label>
+
+            <ul class="nav">
+                <li><a href="#top">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Message Us</a></li>
+                <li><a href="#contact" class="btn-contact">Contact Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero" id="top">
+        <div class="container hero-grid">
+            <div class="hero-txt">
+                <h6>Welcome to My site</h6>
+                <h2>We Make <em>Digital Ideas</em> &amp; <span>SEO</span> Marketing</h2>
+                <p>This is a pure HTML CSS version for my assignment. No Bootstrap used here.</p>
+                <form class="search">
+                    <input type="text" placeholder="Your website URL...">
+                    <button>Analyze</button>
+                </form>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1553877606-3c238f45009a?w=800" alt="hero">
+            </div>
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800" alt="about">
+            </div>
+            <div class="service-cards">
+                <div class="card"><i class="fas fa-chart-line"></i><div><h4>Analysis</h4><p>Lorem ipsum dolor sit amet.</p></div></div>
+                <div class="card"><i class="fas fa-database"></i><div><h4>Reporting</h4><p>Lorem ipsum dolor sit amet.</p></div></div>
+                <div class="card"><i class="fas fa-chart-pie"></i><div><h4>Analytics</h4><p>Lorem ipsum dolor sit amet.</p></div></div>
+                <div class="card"><i class="fas fa-search"></i><div><h4>SEO</h4><p>Lorem ipsum dolor sit amet.</p></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="skills" id="services">
+        <div class="container skills-grid">
+            <div class="skills-txt">
+                <div class="head-center" style="text-align:left; margin-bottom: 30px;">
+                    <h2>Grow your <em>SEO</em> service &amp; <span>Ideas</span></h2>
+                    <p style="margin-top: 10px; color: #777;">Assignment project submission.</p>
+                </div>
+                <div class="bar-item"><h4>Analysis <span>84%</span></h4><div class="track"><div class="fill" style="width: 84%"></div></div></div>
+                <div class="bar-item"><h4>SEO Reports <span>88%</span></h4><div class="track"><div class="fill" style="width: 88%"></div></div></div>
+                <div class="bar-item"><h4>Optimizations <span>94%</span></h4><div class="track"><div class="fill" style="width: 94%"></div></div></div>
+            </div>
+            <div class="skills-img">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" style="width:100%; border-radius: 20px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="head-center">
+                <h2>Our <em>Offers</em> &amp; <span>Projects</span></h2>
+            </div>
+            <div class="port-grid">
+                <div class="port-item"><h4>SEO Analysis</h4><p>Lorem ipsum dolor.</p><img src="https://cdn-icons-png.flaticon.com/512/1055/1055644.png"></div>
+                <div class="port-item"><h4>Reporting</h4><p>Lorem ipsum dolor.</p><img src="https://cdn-icons-png.flaticon.com/512/2867/2867308.png"></div>
+                <div class="port-item"><h4>Performance</h4><p>Lorem ipsum dolor.</p><img src="https://cdn-icons-png.flaticon.com/512/1589/1589608.png"></div>
+                <div class="port-item"><h4>Data</h4><p>Lorem ipsum dolor.</p><img src="https://cdn-icons-png.flaticon.com/512/2620/2620986.png"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact" id="contact">
+        <div class="container contact-grid">
+            <div class="head-center" style="text-align: left;">
+                <h2>Send Us a Message</h2>
+                <p style="color:#777; margin: 20px 0;">Lorem ipsum dolor sit amet.</p>
+                <h4>Call Us: <span style="color:var(--blue)">010-020-0340</span></h4>
+            </div>
+            <div class="form-box">
+                <form>
+                    <div class="input-row">
+                        <input type="text" placeholder="Name">
+                        <input type="text" placeholder="Surname">
+                    </div>
+                    <input type="email" placeholder="Email" style="margin-bottom: 20px;">
+                    <textarea placeholder="Message"></textarea>
+                    <button class="sub-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; VATS AGGARWAL all rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
